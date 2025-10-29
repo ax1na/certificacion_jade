@@ -1,0 +1,224 @@
+:root {
+    --primary-color: #ffd4e5;
+    --primary-dark: #ffcce0;
+    --secondary-color: #fff0f5;
+    --accent-color: #ffb3d9;
+    --success-color: #c8e6d7;
+    --danger-color: #ffd4d4;
+    --text-dark: #2b2b2b;
+    --text-light: #6b6b6b;
+    --border-color: #f5e6ec;
+}
+
+body {
+    background: #fff0f5;
+    font-family: Arial, sans-serif;
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+.navbar {
+    background: var(--primary-color) !important;
+    border-bottom: 2px solid var(--primary-dark);
+}
+
+.navbar-brand {
+    font-weight: 600;
+    font-size: 1.3rem;
+    color: #fff !important;
+}
+
+.nav-link {
+    color: #fff !important;
+    font-weight: 400;
+    margin: 0 5px;
+    padding: 6px 12px !important;
+}
+
+.nav-link:hover {
+    color: #fff !important;
+    background-color: var(--primary-dark);
+}
+
+.nav-link.active {
+    background-color: var(--accent-color);
+    color: #fff !important;
+}
+
+.btn {
+    border-radius: 4px;
+    font-weight: 400;
+    border: 1px solid transparent;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-primary {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: white;
+}
+
+.btn-danger {
+    background: var(--danger-color);
+    color: white;
+}
+
+.btn-info {
+    background: #b3d9ff;
+    color: white;
+}
+
+.btn-outline-secondary {
+    border-color: var(--border-color);
+    color: var(--text-dark);
+}
+
+.btn-outline-secondary:hover {
+    background: var(--secondary-color);
+    border-color: var(--primary-color);
+}
+
+.card {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: white;
+}
+
+.card-header {
+    background: var(--secondary-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem;
+}
+
+.table {
+    background: white;
+    border: 1px solid var(--border-color);
+}
+
+.table thead th {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    font-weight: 500;
+    padding: 12px;
+}
+
+.table tbody tr:hover {
+    background-color: var(--secondary-color);
+}
+
+.table tbody td {
+    padding: 12px;
+    border-color: var(--border-color);
+    vertical-align: middle;
+}
+
+.alert {
+    border: 1px solid;
+    border-radius: 4px;
+}
+
+.alert-info {
+    background: #e6f3ff;
+    border-color: #cce5ff;
+    color: #4a7ba7;
+}
+
+.alert-danger {
+    background: #ffe6e6;
+    border-color: #ffcccc;
+    color: #c27373;
+}
+
+.alert-success {
+    background: #e8f5e9;
+    border-color: #c8e6c9;
+    color: #558b5a;
+}
+
+.alert-warning {
+    background: #fff8e1;
+    border-color: #ffecb3;
+    color: #b8903b;
+}
+
+.form-control, .form-select {
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    padding: 8px 12px;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(255, 192, 203, 0.2);
+}
+
+.form-label {
+    color: var(--text-dark);
+    margin-bottom: 5px;
+}
+
+.fade-in {
+    opacity: 1;
+}
+
+.slide-in {
+    opacity: 1;
+}
+
+.list-group-item {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    margin-bottom: 10px;
+    background: white;
+    padding: 15px;
+}
+
+.badge {
+    border-radius: 3px;
+    padding: 5px 10px;
+    font-weight: 400;
+}
+
+.bg-primary {
+    background-color: var(--accent-color) !important;
+}
+
+.bg-info {
+    background-color: #b3d9ff !important;
+}
+
+.bg-success {
+    background-color: var(--success-color) !important;
+}
+
+.bg-warning {
+    background-color: #ffe4b3 !important;
+}
+
+.bg-light {
+    background-color: var(--secondary-color) !important;
+}
+
+.text-gradient {
+    color: var(--accent-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-dark);
+}
+
+.text-muted {
+    color: var(--text-light) !important;
+}
+
+.btn-group .btn {
+    margin: 0 2px;
+}

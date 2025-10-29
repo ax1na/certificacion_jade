@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ 'Editar película' if pelicula else 'Nueva película' }}{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+	<div class="row justify-content-center">
+		<div class="col-12 col-md-8 col-lg-6">
+			<div class="card">
+				<div class="card-header bg-transparent border-0 text-center">
+					<h2 class="text-gradient mb-0">
+						<i class="fas fa-{{ 'edit' if pelicula else 'plus' }} me-2"></i>
+						{{ 'Editar visita' if pelicula else 'Nueva visita' }}
+					</h2>
+					<p class="text-muted mt-2">Completa la información de tu visita</p>
+				</div>
+				<div class="card-body">
+					{% with messages = get_flashed_messages(category_filter=['pelicula']) %}
+						{% if messages %}
+							<div class="alert alert-danger slide-in">
+								<i class="fas fa-exclamation-triangle me-2"></i>
+								<strong>Por favor corrige los siguientes errores:</strong>
+								<ul class="mb-0 mt-2">
+									{% for m in messages %}
+										<li>{{ m }}</li>
+									{% endfor %}
+								</ul>
+							</div>
+						{% endif %}
+					{% endwith %}
+					
+					<form method="POST" action="{{ url_for('visitas.actualizar', pelicula_id=pelicula.id) if pelicula else url_for('visitas.crear') }}">
+						<div class="mb-4">
+							<label class="form-label fw-bold">
+								<i></i>Parque
+							</label>
+							<input type="text" name="nombre" class="form-control" 
+								   value="{{ pelicula.nombre if pelicula else '' }}" 
+								   placeholder="Ingresa el nombre de el parque" required>
+						</div>
+						
+						<div class="mb-4">
+							<label class="form-label fw-bold">
+								<i></i>Rating
+							</label>
+							<input type="text" name="director" class="form-control" 
+								   value="{{ pelicula.director if pelicula else '' }}" 
+								   placeholder="" required>
+						</div>
+						
+						<div class="mb-4">
+							<label class="form-label fw-bold">
+								<i></i>Fecha de visita
+							</label>
+							<input type="date" name="fecha_estreno" class="form-control" 
+								   value="{{ pelicula.fecha_estreno|format_date if pelicula else '' }}" required>
+						</div>
+						
+						<div class="mb-4">
+							<label class="form-label fw-bold">
+								<i></i>Detalles <span class="text-muted">(opcional)</span>
+							</label>
+							<textarea name="sinopsis" class="form-control" rows="4" 
+									  placeholder="Describe brevemente tu experiencia en la visita...">{{ pelicula.sinopsis if pelicula else '' }}</textarea>
+							<div class="form-text">Máximo 500 caracteres recomendado</div>
+						</div>
+						
+						<div class="d-flex gap-2 justify-content-end">
+							<a class="btn btn-outline-secondary" href="{{ url_for('usuarios.dashboard') }}">
+								<i class="fas fa-times me-1"></i>Cancelar
+							</a>
+							<button class="btn btn-primary" type="submit">
+								<i class="fas fa-{{ 'save' if pelicula else 'plus' }} me-1"></i>
+								{{ 'Actualizar' if pelicula else 'Crear' }}
+							</button>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}
+
+

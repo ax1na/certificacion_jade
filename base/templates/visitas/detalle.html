@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ pelicula.nombre }}{% endblock %}
+
+{% block content %}
+
+<div class="container mt-4">
+	<div class="row justify-content-center">
+		<div class="col-12 col-md-8 col-lg-6">
+			<div class="card">
+				<div class="card-header bg-transparent border-0 text-center">
+					<div class="mb-3">
+						<div class="bg-primary rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width: 80px; height: 80px;">
+						</div>
+					</div>
+					<h1 class="text-gradient mb-2">{{ pelicula.nombre }}</h1>
+					<p class="text-muted">Detalles de la visita</p>
+				</div>
+				<div class="card-body">
+					<div class="row g-3">
+						<div class="col-12">
+							<div class="list-group-item">
+								<div class="d-flex align-items-center">
+									<div class="me-3">
+										<div class="bg-info rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+										</div>
+									</div>
+									<div>
+										<h6 class="mb-0 fw-bold">Parque</h6>
+										<p class="mb-0 text-muted">{{ pelicula.nombre }}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="col-12">
+							<div class="list-group-item">
+								<div class="d-flex align-items-center">
+									<div class="me-3">
+										<div class="bg-info rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+										</div>
+									</div>
+									<div>
+										<h6 class="mb-0 fw-bold">Rating</h6>
+										<p class="mb-0 text-muted">{{ pelicula.director }}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<div class="col-12">
+							<div class="list-group-item">
+								<div class="d-flex align-items-center">
+									<div class="me-3">
+										<div class="bg-success rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+											<i class="fas fa-calendar text-white"></i>
+										</div>
+									</div>
+									<div>
+										<h6 class="mb-0 fw-bold">Fecha de visita</h6>
+										<p class="mb-0 text-muted">{{ pelicula.fecha_estreno|format_date }}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						{% if pelicula.sinopsis %}
+						<div class="col-12">
+							<div class="list-group-item">
+								<div class="d-flex align-items-start">
+									<div class="me-3">
+										<div class="bg-warning rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+											<i class="fas fa-align-left text-white"></i>
+										</div>
+									</div>
+									<div>
+										<h6 class="mb-2 fw-bold">Detalles</h6>
+										<p class="mb-0 text-muted">{{ pelicula.sinopsis }}</p>
+									</div>
+								</div>
+							</div>
+						</div>
+						{% endif %}
+					</div>
+					
+					<div class="d-flex gap-2 justify-content-center mt-4">
+						<a class="btn btn-outline-secondary" href="{{ url_for('usuarios.dashboard') }}">
+							<i class="fas fa-arrow-left me-1"></i>Volver
+						</a>
+						<!-- Cualquier usuario puede editar/eliminar visitas -->
+						<a class="btn btn-primary" href="{{ url_for('visitas.editar', pelicula_id=pelicula.id) }}">
+							<i class="fas fa-edit me-1"></i>Editar
+						</a>
+						<form action="{{ url_for('visitas.borrar', pelicula_id=pelicula.id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Seguro que quieres borrar esta visita?');">
+							<button class="btn btn-danger" type="submit">
+								<i class="fas fa-trash me-1"></i>Borrar
+							</button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}
+
+

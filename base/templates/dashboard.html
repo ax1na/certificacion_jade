@@ -1,0 +1,135 @@
+{% extends 'base.html'%}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<section class="container-fluid mx-auto">
+    <div class="container justify-content-center mt-5">
+        {% with messages = get_flashed_messages(with_categories = true) %}
+        {% if messages %}
+        {% for categoria, message in messages %}
+        <div class="alert alert-{{'success' if categoria == 'success' else 'warning'}} alert-dismissible fade show slide-in" 
+            role="alert">
+            <i class="fas fa-{{'check-circle' if categoria == 'success' else 'exclamation-triangle'}} me-2"></i>
+            {{message}}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+        
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h1 class="title-dark mb-2">
+                    <i class="fas fa-home me-2"></i>Bienvenid@s, {{g.user.nombre|capitalize}} {{g.user.apellido|capitalize}}
+                </h1>
+            </div>
+            <div class="d-flex gap-2">
+                <a class="btn btn-success" href="{{ url_for('visitas.nueva') }}">
+                    <i class="fas fa-plus me-1"></i>Nueva visita
+                </a>
+                <a class="btn btn-outline-secondary" href="{{ url_for('usuarios.logout') }}">
+                    <i class="fas fa-sign-out-alt me-1"></i>Cerrar sesión
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4">
+        <div class="card">
+            <div class="card-header bg-transparent border-0 pb-0">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h2 class="title-dark mb-0">
+                        <i></i>Todas las visitas
+                    </h2>
+                    {% if visitas and visitas|length > 0 %}
+                    <span class="badge bg-primary">{{ visitas|length }} visita{{ 's' if visitas|length != 1 else '' }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-tag me-1"></i>Parque</th>
+                                <th><i></i>Rating</th>
+                                <th><i class="fas fa-calendar me-1"></i>Fecha de visita</th>
+                                <th><i class="fas fa-user me-1"></i>Creado por</th>
+                                <th><i class="fas fa-cogs me-1"></i>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if visitas and visitas|length > 0 %}
+                                {% for p in visitas %}
+                                <tr class="fade-in">
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            <div class="me-3">
+                                                <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h6 class="mb-0 fw-bold">{{ p.nombre }}</h6>
+                                                {% if p.sinopsis %}
+                                                <small class="text-muted">{{ p.sinopsis[:50] }}{% if p.sinopsis|length > 50 %}...{% endif %}</small>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-light text-dark">
+                                            <i></i>{{ p.director }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-info">
+                                            <i class="fas fa-calendar me-1"></i>{{ p.fecha_estreno|format_date }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge bg-secondary">
+                                            <i class="fas fa-user me-1"></i>{{ p.usuario_nombre|capitalize }} {{ p.usuario_apellido|capitalize }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="btn-group" role="group">
+                                            <a class="btn btn-sm btn-info" href="{{ url_for('visitas.detalle', pelicula_id=p.id) }}" title="Ver detalles">
+                                                <i class="fas fa-eye"></i>
+                                            </a>
+                                            <a class="btn btn-sm btn-primary" href="{{ url_for('visitas.editar', pelicula_id=p.id) }}" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+                                            <form action="{{ url_for('visitas.borrar', pelicula_id=p.id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Seguro que quieres borrar esta visita?');">
+                                                <button class="btn btn-sm btn-danger" type="submit" title="Borrar">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="5" class="text-center py-5">
+                                        <div class="text-muted">
+                                            <h5>No hay visitas registradas</h5>
+                                            <p>¡Sé el primero en agregar una visita!</p>
+                                            <a class="btn btn-primary" href="{{ url_for('visitas.nueva') }}">
+                                                <i class="fas fa-plus me-1"></i>Agregar visita
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
